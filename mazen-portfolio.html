@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="en, ar">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mazen Portfolio</title>
+<meta name="description" content="Mazen Ramadan, front end developer. React, Next.js, TypeScript, Tailwind CSS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --bg:#07070f; --bg2:#0d0d1c; --card:rgba(255,255,255,.05); --border:rgba(255,255,255,.1);
+  --text:#eef0ff; --muted:#a3a8c7; --a:#7c5cff; --b:#00d4ff; --c:#ff4fd8;
+  --grad:linear-gradient(120deg,var(--a),var(--b) 55%,var(--c));
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+[data-theme="light"]{
+  --bg:#f5f6ff; --bg2:#e9ebff; --card:rgba(255,255,255,.75); --border:rgba(40,40,100,.12);
+  --text:#14142b; --muted:#555a80; --a:#5b3df5; --b:#0090d6; --c:#e0309f;
+  --shadow:0 20px 50px rgba(60,60,140,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;cursor:default !important}
+html{scroll-behavior:smooth;overflow-x:hidden}
+main{overflow-x:clip}
+.hero{overflow-x:clip}
+body{font-family:'Inter','Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;transition:background .4s,color .4s}
+[dir="rtl"] body,[dir="rtl"] button,[dir="rtl"] a{font-family:'Cairo','Segoe UI','Tahoma','Noto Sans Arabic','Arial',sans-serif}
+#langLabel{letter-spacing:.04em;font-family:'Inter',system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+#langLabel b{opacity:.5;font-weight:600}#langLabel b.on{opacity:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none;animation:float 18s ease-in-out infinite}
+.blob.one{width:420px;height:420px;background:var(--a);top:-100px;left:-100px}
+.blob.two{width:380px;height:380px;background:var(--c);bottom:-120px;right:-80px;animation-delay:-6s}
+.blob.three{width:300px;height:300px;background:var(--b);top:45%;left:55%;animation-delay:-11s;opacity:.2}
+[data-theme="light"] .blob{opacity:.25}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.15)}}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;inset-inline:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 65%,transparent);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:.3px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;font-weight:500;color:var(--muted)}
+.links a{position:relative;transition:color .25s}
+.links a:hover{color:var(--text)}
+.links a::after{content:"";position:absolute;inset-inline-start:0;bottom:-4px;height:2px;width:0;background:var(--grad);transition:width .3s}
+.links a:hover::after{width:100%}
+.tools{display:flex;gap:10px}
+.icon-btn{height:42px;min-width:42px;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.9rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 8px 24px rgba(124,92,255,.3)}
+#themeBtn i{transition:transform .5s}
+#themeBtn:hover i{transform:rotate(25deg) scale(1.15)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:.85rem;color:var(--muted)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 0 0 rgba(46,229,157,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
+h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.1;font-weight:800;margin:18px 0 14px;letter-spacing:-1px}
+.grad{background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s ease infinite}
+@keyframes shift{50%{background-position:100% 50%}}
+.role{font-size:1.25rem;color:var(--muted);min-height:2em}
+.role b{color:var(--text)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--b);vertical-align:-3px;margin-inline-start:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{margin:18px 0 28px;max-width:560px;color:var(--muted);font-size:1.05rem}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:14px;font-weight:700;border:1px solid var(--border);background:var(--card);transition:transform .25s,box-shadow .25s}
+.btn.primary{background:var(--grad);background-size:200% 200%;color:#fff;border:none;box-shadow:0 10px 30px rgba(124,92,255,.4)}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary:hover{box-shadow:0 16px 40px rgba(124,92,255,.55);background-position:100% 0}
+.btn i{transition:transform .25s}
+.btn:hover i.fa-arrow-right,.btn:hover i.fa-arrow-up-right-from-square{transform:translateX(4px)}
+[dir="rtl"] .btn i.fa-arrow-right{transform:scaleX(-1)}
+[dir="rtl"] .btn:hover i.fa-arrow-right{transform:scaleX(-1) translateX(4px)}
+.stats{display:flex;gap:30px;margin-top:38px;flex-wrap:wrap}
+.stat b{display:block;font-size:1.8rem;font-weight:800}
+.stat span{color:var(--muted);font-size:.85rem}
+
+.scene{position:relative;perspective:1100px;height:420px;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:200px;height:200px;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.scene:hover .stage{animation-play-state:paused}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.face{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);box-shadow:inset 0 0 40px rgba(255,255,255,.12)}
+.face.f1{transform:translateZ(100px);background:linear-gradient(135deg,rgba(124,92,255,.85),rgba(0,212,255,.6))}
+.face.f2{transform:rotateY(90deg) translateZ(100px);background:linear-gradient(135deg,rgba(0,212,255,.8),rgba(46,229,157,.55))}
+.face.f3{transform:rotateY(180deg) translateZ(100px);background:linear-gradient(135deg,rgba(255,79,216,.8),rgba(124,92,255,.6))}
+.face.f4{transform:rotateY(-90deg) translateZ(100px);background:linear-gradient(135deg,rgba(255,170,60,.8),rgba(255,79,216,.6))}
+.face.f5{transform:rotateX(90deg) translateZ(100px);background:linear-gradient(135deg,rgba(124,92,255,.7),rgba(255,79,216,.6))}
+.face.f6{transform:rotateX(-90deg) translateZ(100px);background:linear-gradient(135deg,rgba(0,212,255,.7),rgba(124,92,255,.6))}
+.orbit{position:absolute;inset:50% auto auto 50%;width:340px;height:340px;margin:-170px 0 0 -170px;border:1px dashed var(--border);border-radius:50%;transform:rotateX(75deg);transform-style:preserve-3d;animation:orb 10s linear infinite}
+@keyframes orb{to{transform:rotateX(75deg) rotateZ(360deg)}}
+.orbit i{position:absolute;top:-10px;left:50%;width:20px;height:20px;border-radius:50%;background:var(--grad);box-shadow:0 0 24px var(--b)}
+.scene-wrap{position:relative}
+
+section{padding:100px 0}
+.eyebrow{color:var(--b);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+[dir="rtl"] .eyebrow{letter-spacing:0}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;margin:8px 0 14px;line-height:1.2}
+.sub{color:var(--muted);max-width:640px;margin-bottom:46px}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.skill{padding:22px 16px;text-align:center;border-radius:18px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(10px);transition:transform .3s,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
+.skill i,.skill .ic{font-size:2rem;margin-bottom:10px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.skill .ic{font-weight:800;font-size:1.6rem;font-family:'Inter',sans-serif}
+.skill b{font-size:.95rem}
+.skill:hover{border-color:var(--a);box-shadow:var(--shadow)}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px;perspective:1200px}
+.card{display:flex;flex-direction:column;border-radius:24px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s,border-color .3s;will-change:transform}
+.card:hover{box-shadow:var(--shadow);border-color:var(--a)}
+.thumb{height:180px;position:relative;display:flex;align-items:center;justify-content:center;font-size:4rem;color:#fff;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 55%)}
+.thumb i{position:relative;z-index:1;transform:translateZ(60px);filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));transition:transform .4s}
+.card:hover .thumb i{transform:translateZ(60px) scale(1.18) rotate(-6deg)}
+.t1{background:linear-gradient(135deg,#7c5cff,#00d4ff)}
+.t2{background:linear-gradient(135deg,#ff4fd8,#7c5cff)}
+.t3{background:linear-gradient(135deg,#ff9a3c,#ff4fd8)}
+.body{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:1.4rem}
+.body p{color:var(--muted);font-size:.95rem}
+.feat{list-style:none;display:grid;gap:7px;font-size:.92rem;margin:4px 0 8px}
+.feat li{display:flex;gap:10px;align-items:flex-start}
+.feat i{color:var(--b);margin-top:5px;font-size:.8rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags span{font-size:.75rem;padding:4px 11px;border-radius:99px;border:1px solid var(--border);color:var(--muted)}
+.card .btn{margin-top:14px;justify-content:center}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.box{padding:30px;border-radius:22px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+.box:hover{transform:translateY(-6px);border-color:var(--b)}
+.box .ico{width:54px;height:54px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;margin-bottom:16px;box-shadow:0 10px 24px rgba(124,92,255,.35)}
+.box h3{margin-bottom:6px}
+.box p{color:var(--muted);font-size:.95rem}
+
+.contact{text-align:center}
+.contact .panel{padding:60px 24px;border-radius:30px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.contact .panel::before{content:"";position:absolute;inset:-2px;background:var(--grad);opacity:.12;z-index:-1}
+.contact .cta{justify-content:center;margin-top:26px}
+footer{padding:34px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:.9rem;backdrop-filter:blur(10px)}
+footer b{color:var(--text)}
+
+.reveal{opacity:0;transform:translateY(46px) scale(.97);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.reveal.left,.reveal.left.out-up{transform:translateX(-60px)}
+.reveal.right,.reveal.right.out-up{transform:translateX(60px)}
+[dir="rtl"] .reveal.left,[dir="rtl"] .reveal.left.out-up{transform:translateX(60px)}
+[dir="rtl"] .reveal.right,[dir="rtl"] .reveal.right.out-up{transform:translateX(-60px)}
+.reveal.out-up{transform:translateY(-46px) scale(.97)}
+.reveal.left.out-up,.reveal.right.out-up{transform:translateY(-30px)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+#progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--grad);z-index:100}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .lead{margin-inline:auto}.cta,.stats{justify-content:center}
+  .links{display:none}
+  .scene{height:340px;transform:scale(.8)}
+  section{padding:70px 0}
+}
+@media(max-width:480px){
+  .icon-btn{padding:0 10px;gap:6px}#langLabel{font-size:.8rem}
+  .tools{gap:8px}
+  .wrap{padding:0 18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="bg"></canvas>
+<div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#home" class="logo">Mazen<span>.dev</span></a>
+    <div class="links">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="langBtn" aria-label="Language"><i class="fa-solid fa-globe"></i><span id="langLabel" translate="no"></span></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-sun" id="themeIcon"></i></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <div class="badge reveal"><span class="dot"></span><span data-i18n="badge">Available for freelance projects</span></div>
+      <h1 class="reveal d1"><span data-i18n="hi">Hi, I'm</span> <span class="grad">Mazen</span></h1>
+      <div class="role reveal d2"><b id="typed"></b><span class="caret"></span></div>
+      <p class="lead reveal d3" data-i18n="lead">I build fast, responsive and polished websites that look great on every screen and are easy for clients to manage on their own.</p>
+      <div class="cta reveal d4">
+        <a href="#projects" class="btn primary"><span data-i18n="cta1">View my work</span> <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#contact" class="btn"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="cta2">Let's talk</span></a>
+      </div>
+      <div class="stats reveal d4">
+        <div class="stat"><b>3</b><span data-i18n="st1">Live projects</span></div>
+        <div class="stat"><b>2</b><span data-i18n="st2">Languages supported</span></div>
+        <div class="stat"><b>100%</b><span data-i18n="st3">Responsive</span></div>
+      </div>
+    </div>
+    <div class="scene-wrap reveal right">
+      <div class="scene" id="scene"><canvas id="three" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
+        <div class="orbit"><i></i></div>
+        <div class="stage">
+          <div class="face f1"><i class="fa-brands fa-react"></i></div>
+          <div class="face f2"><i class="fa-brands fa-js"></i></div>
+          <div class="face f3"><i class="fa-brands fa-css3-alt"></i></div>
+          <div class="face f4"><i class="fa-brands fa-html5"></i></div>
+          <div class="face f5"><i class="fa-solid fa-code"></i></div>
+          <div class="face f6"><i class="fa-solid fa-bolt"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow" data-i18n="ab_e">About me</div>
+    <h2 data-i18n="ab_h">Front end developer focused on detail</h2>
+    <p class="sub" data-i18n="ab_p">I am Mazen, a front end developer who turns ideas into clean, fast and modern interfaces. I work with React and Next.js, write typed code with TypeScript, and style with Tailwind CSS. Every site I build works on phones and computers, supports dark and light mode, and can speak more than one language.</p></div>
+    <div class="grid3">
+      <div class="box reveal d1"><div class="ico"><i class="fa-solid fa-mobile-screen"></i></div><h3 data-i18n="a1h">Fully responsive</h3><p data-i18n="a1p">Layouts that adapt smoothly from small phones to large desktop screens.</p></div>
+      <div class="box reveal d2"><div class="ico"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3 data-i18n="a2h">Smooth animations</h3><p data-i18n="a2p">Subtle motion and scroll effects that make a site feel alive without slowing it down.</p></div>
+      <div class="box reveal d3"><div class="ico"><i class="fa-solid fa-sliders"></i></div><h3 data-i18n="a3h">Easy to manage</h3><p data-i18n="a3p">Content managed through a CMS, so owners can edit their site without a developer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow" data-i18n="sk_e">Skills</div>
+    <h2 data-i18n="sk_h">Tools I work with</h2>
+    <p class="sub" data-i18n="sk_p">A modern front end stack, used to ship real projects.</p></div>
+    <div class="skills">
+      <div class="skill tilt reveal"><i class="fa-brands fa-html5"></i><b>HTML</b></div>
+      <div class="skill tilt reveal d1"><i class="fa-brands fa-css3-alt"></i><b>CSS</b></div>
+      <div class="skill tilt reveal d2"><i class="fa-brands fa-js"></i><b>JavaScript</b></div>
+      <div class="skill tilt reveal d3"><span class="ic">TS</span><b>TypeScript</b></div>
+      <div class="skill tilt reveal"><i class="fa-brands fa-react"></i><b>React.js</b></div>
+      <div class="skill tilt reveal d1"><span class="ic">N</span><b>Next.js</b></div>
+      <div class="skill tilt reveal d2"><i class="fa-solid fa-wind"></i><b>Tailwind CSS</b></div>
+      <div class="skill tilt reveal d3"><i class="fa-solid fa-database"></i><b>Sanity CMS</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow" data-i18n="pr_e">Projects</div>
+    <h2 data-i18n="pr_h">Selected work</h2>
+    <p class="sub" data-i18n="pr_p">Three live websites I designed and built from scratch. Open any of them and try it yourself.</p></div>
+    <div class="projects">
+
+      <article class="card tilt reveal">
+        <div class="thumb t1"><i class="fa-solid fa-shirt"></i></div>
+        <div class="body">
+          <h3>Volt Store</h3>
+          <p data-i18n="v_p">A clothing store with a polished design that works smoothly on mobile and desktop.</p>
+          <ul class="feat">
+            <li><i class="fa-solid fa-check"></i><span data-i18n="v1">Working shopping cart</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="v2">Products managed in Sanity: the owner can add, edit or delete items with no developer</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="v3">Fast and accurate search</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="v4">Redeem code (discount) feature</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="v5">Orders sent to the brand owner by Gmail or WhatsApp, the customer's choice</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="v6">Dark and light mode, with room for more languages</span></li>
+          </ul>
+          <div class="tags"><span>React</span><span>Sanity</span><span>EmailJS</span><span>Tailwind CSS</span><span>E-commerce</span></div>
+          <a class="btn primary" href="https://volt-shop-murex.vercel.app/" target="_blank" rel="noopener"><span data-i18n="visit">Visit website</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </article>
+
+      <article class="card tilt reveal d1">
+        <div class="thumb t2"><i class="fa-solid fa-film"></i></div>
+        <div class="body">
+          <h3>FC Movies</h3>
+          <p data-i18n="m_p">A movie discovery website with a premium look that adapts to every screen.</p>
+          <ul class="feat">
+            <li><i class="fa-solid fa-check"></i><span data-i18n="m1">Luxury, modern design</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="m2">Responsive on mobile and desktop</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="m3">Working search bar</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="m4">Add to watchlist</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="m5">Favorites list</span></li>
+          </ul>
+          <div class="tags"><span>Next.js</span><span>API</span><span>Responsive UI</span><span>Tailwind CSS</span></div>
+          <a class="btn primary" href="https://fc-movies-g4gs.vercel.app/" target="_blank" rel="noopener"><span data-i18n="visit">Visit website</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </article>
+
+      <article class="card tilt reveal d2">
+        <div class="thumb t3"><i class="fa-solid fa-utensils"></i></div>
+        <div class="body">
+          <h3>FC Food</h3>
+          <p data-i18n="f_p">A restaurant website where customers browse the menu and order in a few taps.</p>
+          <ul class="feat">
+            <li><i class="fa-solid fa-check"></i><span data-i18n="f1">Menu with a built-in cart</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="f2">Customer location can be sent with the order</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="f3">Sanity dashboard to add, edit or remove anything</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="f4">Recent orders view</span></li>
+            <li><i class="fa-solid fa-check"></i><span data-i18n="f5">Two languages, mobile and desktop design</span></li>
+          </ul>
+          <div class="tags"><span>Next.js</span><span>Sanity</span><span>Orders</span><span>Bilingual</span><span>Tailwind CSS</span></div>
+          <a class="btn primary" href="https://fc-foods-eight.vercel.app/" target="_blank" rel="noopener"><span data-i18n="visit">Visit website</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow" data-i18n="sv_e">Services</div>
+    <h2 data-i18n="sv_h">What I can build for you</h2>
+    <p class="sub" data-i18n="sv_p">From a simple landing page to a store with a dashboard.</p></div>
+    <div class="grid3">
+      <div class="box reveal d1"><div class="ico"><i class="fa-solid fa-store"></i></div><h3 data-i18n="s1h">E-commerce stores</h3><p data-i18n="s1p">Product pages, cart, search, discount codes and order messages sent straight to you.</p></div>
+      <div class="box reveal d2"><div class="ico"><i class="fa-solid fa-utensils"></i></div><h3 data-i18n="s2h">Restaurant websites</h3><p data-i18n="s2p">Menus, online ordering, location sharing and a simple dashboard to update dishes.</p></div>
+      <div class="box reveal d3"><div class="ico"><i class="fa-solid fa-id-card"></i></div><h3 data-i18n="s3h">Portfolios and landing pages</h3><p data-i18n="s3p">Eye-catching pages with animation, gradients and 3D touches that turn visitors into clients.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="panel reveal">
+      <div class="eyebrow" data-i18n="ct_e">Contact</div>
+      <h2 data-i18n="ct_h">Have a project in mind?</h2>
+      <p class="sub" style="margin-inline:auto;margin-bottom:0" data-i18n="ct_p">Tell me about your idea and I will get back to you quickly.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/201126001262" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="ct_b">Message me on WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="year">2026</span> <b>Mazen</b>. <span data-i18n="rights">All rights reserved.</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+(function(){
+  if(!window.THREE)return;
+  const cv=document.getElementById('three');
+  let r;try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+  cv.style.display='block';
+  document.querySelector('#scene .stage').style.display='none';
+  document.querySelector('#scene .orbit').style.display='none';
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=7;
+  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  const g=new THREE.Group();sc.add(g);
+  const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.35,.42,innerWidth<700?120:220,innerWidth<700?20:32),new THREE.MeshStandardMaterial({color:0x7c5cff,metalness:.7,roughness:.2,emissive:0x1a0f55}));
+  g.add(knot);
+  const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.6,1),new THREE.MeshBasicMaterial({color:0x00d4ff,wireframe:true,transparent:true,opacity:.25}));
+  g.add(wire);
+  const pg=new THREE.BufferGeometry(),n=260,pos=new Float32Array(n*3);
+  for(let i=0;i<n;i++){const v=new THREE.Vector3().randomDirection?0:0;const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),d=3.2+Math.random()*1.6;pos[i*3]=d*Math.sin(b)*Math.cos(a);pos[i*3+1]=d*Math.sin(b)*Math.sin(a);pos[i*3+2]=d*Math.cos(b)}
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xff4fd8,size:.05}));g.add(pts);
+  const l1=new THREE.PointLight(0x00d4ff,2.2,30);l1.position.set(5,4,6);sc.add(l1);
+  const l2=new THREE.PointLight(0xff4fd8,2,30);l2.position.set(-5,-3,5);sc.add(l2);
+  sc.add(new THREE.AmbientLight(0xffffff,.45));
+  let mx=0,my=0;
+  addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  function fit(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  addEventListener('resize',fit);fit();
+  const t0=performance.now();
+  (function loop(){
+    const t=(performance.now()-t0)/1000;
+    knot.rotation.x=t*.35;knot.rotation.y=t*.5;
+    wire.rotation.y=-t*.12;wire.rotation.x=t*.08;pts.rotation.y=t*.06;
+    g.rotation.y+=((mx*1.2)-g.rotation.y)*.05;g.rotation.x+=((my*.8)-g.rotation.x)*.05;
+    g.position.y=Math.sin(t*1.2)*.12;
+    const light=document.documentElement.dataset.theme==='light';
+    wire.material.opacity=light?.4:.25;
+    r.render(sc,cam);requestAnimationFrame(loop);
+  })();
+})();
+</script>
+<script>
+const T={
+en:{nav_about:"About",nav_skills:"Skills",nav_projects:"Projects",nav_services:"Services",nav_contact:"Contact",badge:"Available for freelance projects",hi:"Hi, I'm",
+lead:"I build fast, responsive and polished websites that look great on every screen and are easy for clients to manage on their own.",
+cta1:"View my work",cta2:"Let's talk",st1:"Live projects",st2:"Languages supported",st3:"Responsive",
+ab_e:"About me",ab_h:"Front end developer focused on detail",ab_p:"I am Mazen, a front end developer who turns ideas into clean, fast and modern interfaces. I work with React and Next.js, write typed code with TypeScript, and style with Tailwind CSS. Every site I build works on phones and computers, supports dark and light mode, and can speak more than one language.",
+a1h:"Fully responsive",a1p:"Layouts that adapt smoothly from small phones to large desktop screens.",a2h:"Smooth animations",a2p:"Subtle motion and scroll effects that make a site feel alive without slowing it down.",a3h:"Easy to manage",a3p:"Content managed through a CMS, so owners can edit their site without a developer.",
+sk_e:"Skills",sk_h:"Tools I work with",sk_p:"A modern front end stack, used to ship real projects.",
+pr_e:"Projects",pr_h:"Selected work",pr_p:"Three live websites I designed and built from scratch. Open any of them and try it yourself.",visit:"Visit website",
+v_p:"A clothing store with a polished design that works smoothly on mobile and desktop.",v1:"Working shopping cart",v2:"Products managed in Sanity: the owner can add, edit or delete items with no developer",v3:"Fast and accurate search",v4:"Redeem code (discount) feature",v5:"Orders sent to the brand owner by Gmail or WhatsApp, the customer's choice",v6:"Dark and light mode, with room for more languages",
+m_p:"A movie discovery website with a premium look that adapts to every screen.",m1:"Luxury, modern design",m2:"Responsive on mobile and desktop",m3:"Working search bar",m4:"Add to watchlist",m5:"Favorites list",
+f_p:"A restaurant website where customers browse the menu and order in a few taps.",f1:"Menu with a built-in cart",f2:"Customer location can be sent with the order",f3:"Sanity dashboard to add, edit or remove anything",f4:"Recent orders view",f5:"Two languages, mobile and desktop design",
+sv_e:"Services",sv_h:"What I can build for you",sv_p:"From a simple landing page to a store with a dashboard.",
+s1h:"E-commerce stores",s1p:"Product pages, cart, search, discount codes and order messages sent straight to you.",s2h:"Restaurant websites",s2p:"Menus, online ordering, location sharing and a simple dashboard to update dishes.",s3h:"Portfolios and landing pages",s3p:"Eye-catching pages with animation, gradients and 3D touches that turn visitors into clients.",
+ct_e:"Contact",ct_h:"Have a project in mind?",ct_p:"Tell me about your idea and I will get back to you quickly.",ct_b:"Message me on WhatsApp",rights:"All rights reserved.",
+roles:["Front End Developer","React & Next.js Developer","UI Animation Enthusiast"]},
+ar:{nav_about:"\u0646\u0628\u0630\u0629",nav_skills:"\u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a",nav_projects:"\u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639",nav_services:"\u0627\u0644\u062e\u062f\u0645\u0627\u062a",nav_contact:"\u062a\u0648\u0627\u0635\u0644",badge:"\u0645\u062a\u0627\u062d \u0644\u0645\u0634\u0627\u0631\u064a\u0639 \u0641\u0631\u064a\u0644\u0627\u0646\u0633",hi:"\u0623\u0647\u0644\u0627\u064b\u060c \u0623\u0646\u0627",
+lead:"\u0628\u0639\u0645\u0644 \u0645\u0648\u0627\u0642\u0639 \u0633\u0631\u064a\u0639\u0629 \u0648\u0645\u062a\u062c\u0627\u0648\u0628\u0629 \u0648\u0634\u0643\u0644\u0647\u0627 \u0627\u062d\u062a\u0631\u0627\u0641\u064a \u0639\u0644\u0649 \u0623\u064a \u0634\u0627\u0634\u0629\u060c \u0648\u0633\u0647\u0644 \u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u064a\u0644 \u064a\u062a\u062d\u0643\u0645 \u0641\u064a\u0647\u0627 \u0628\u0646\u0641\u0633\u0647.",
+cta1:"\u0634\u0627\u0647\u062f \u0623\u0639\u0645\u0627\u0644\u064a",cta2:"\u062a\u0639\u0627\u0644\u0649 \u0646\u062a\u0643\u0644\u0645",st1:"\u0645\u0634\u0627\u0631\u064a\u0639 \u0634\u063a\u0627\u0644\u0629",st2:"\u0644\u063a\u0627\u062a \u0645\u062f\u0639\u0648\u0645\u0629",st3:"\u0645\u062a\u062c\u0627\u0648\u0628",
+ab_e:"\u0646\u0628\u0630\u0629 \u0639\u0646\u064a",ab_h:"\u0645\u0637\u0648\u0631 \u0648\u0627\u062c\u0647\u0627\u062a \u0628\u064a\u0647\u062a\u0645 \u0628\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644",ab_p:"\u0623\u0646\u0627 \u0645\u0627\u0632\u0646\u060c \u0645\u0637\u0648\u0631 \u0648\u0627\u062c\u0647\u0627\u062a \u0623\u0645\u0627\u0645\u064a\u0629 (Front End) \u0628\u062d\u0648\u0651\u0644 \u0627\u0644\u0623\u0641\u0643\u0627\u0631 \u0644\u0648\u0627\u062c\u0647\u0627\u062a \u0646\u0638\u064a\u0641\u0629 \u0648\u0633\u0631\u064a\u0639\u0629 \u0648\u0639\u0635\u0631\u064a\u0629. \u0628\u0634\u062a\u063a\u0644 \u0628\u0640 React \u0648Next.js\u060c \u0648\u0628\u0643\u062a\u0628 \u0643\u0648\u062f \u0645\u0646\u0638\u0645 \u0628\u0640 TypeScript\u060c \u0648\u0628\u0639\u0645\u0644 \u0627\u0644\u062a\u0635\u0645\u064a\u0645 \u0628\u0640 Tailwind CSS. \u0643\u0644 \u0645\u0648\u0642\u0639 \u0628\u0639\u0645\u0644\u0647 \u0628\u064a\u0634\u062a\u063a\u0644 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u0627\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631\u060c \u0648\u0628\u064a\u062f\u0639\u0645 \u0627\u0644\u062f\u0627\u0631\u0643 \u0648\u0627\u0644\u0644\u0627\u064a\u062a \u0645\u0648\u062f\u060c \u0648\u0645\u0645\u0643\u0646 \u064a\u062f\u0639\u0645 \u0623\u0643\u062a\u0631 \u0645\u0646 \u0644\u063a\u0629.",
+a1h:"\u0645\u062a\u062c\u0627\u0648\u0628 \u0628\u0627\u0644\u0643\u0627\u0645\u0644",a1p:"\u062a\u0635\u0645\u064a\u0645 \u0628\u064a\u062a\u0623\u0642\u0644\u0645 \u0628\u0633\u0644\u0627\u0633\u0629 \u0645\u0646 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644\u0627\u062a \u0627\u0644\u0635\u063a\u064a\u0631\u0629 \u0644\u0634\u0627\u0634\u0627\u062a \u0627\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631 \u0627\u0644\u0643\u0628\u064a\u0631\u0629.",a2h:"\u062d\u0631\u0643\u0627\u062a \u0627\u0646\u0633\u064a\u0627\u0628\u064a\u0629",a2p:"\u0623\u0646\u064a\u0645\u064a\u0634\u0646 \u0648\u062a\u0623\u062b\u064a\u0631\u0627\u062a \u0633\u0643\u0631\u0648\u0644 \u0647\u0627\u062f\u064a\u0629 \u062a\u062e\u0644\u064a \u0627\u0644\u0645\u0648\u0642\u0639 \u062d\u064a \u0645\u0646 \u063a\u064a\u0631 \u0645\u0627 \u062a\u0628\u0637\u0651\u0623\u0647.",a3h:"\u0633\u0647\u0644 \u0627\u0644\u0625\u062f\u0627\u0631\u0629",a3p:"\u0627\u0644\u0645\u062d\u062a\u0648\u0649 \u0628\u064a\u062a\u062f\u0627\u0631 \u0645\u0646 \u0644\u0648\u062d\u0629 \u062a\u062d\u0643\u0645 CMS\u060c \u0641\u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0648\u0642\u0639 \u064a\u0639\u062f\u0644 \u0628\u0646\u0641\u0633\u0647 \u0645\u0646 \u063a\u064a\u0631 \u0645\u0628\u0631\u0645\u062c.",
+sk_e:"\u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a",sk_h:"\u0627\u0644\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0644\u064a \u0628\u0634\u062a\u063a\u0644 \u0628\u064a\u0647\u0627",sk_p:"\u0633\u062a\u0627\u0643 \u062d\u062f\u064a\u062b \u0644\u0644\u0648\u0627\u062c\u0647\u0627\u062a \u0627\u0644\u0623\u0645\u0627\u0645\u064a\u0629\u060c \u0627\u0633\u062a\u062e\u062f\u0645\u062a\u0647 \u0641\u064a \u0645\u0634\u0627\u0631\u064a\u0639 \u062d\u0642\u064a\u0642\u064a\u0629.",
+pr_e:"\u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639",pr_h:"\u0623\u0639\u0645\u0627\u0644 \u0645\u062e\u062a\u0627\u0631\u0629",pr_p:"\u062b\u0644\u0627\u062b \u0645\u0648\u0627\u0642\u0639 \u0634\u063a\u0627\u0644\u0629 \u0635\u0645\u0645\u062a\u0647\u0627 \u0648\u0628\u0646\u064a\u062a\u0647\u0627 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631. \u0627\u0641\u062a\u062d \u0623\u064a \u0648\u0627\u062d\u062f \u0648\u062c\u0631\u0651\u0628\u0647 \u0628\u0646\u0641\u0633\u0643.",visit:"\u0632\u064a\u0627\u0631\u0629 \u0627\u0644\u0645\u0648\u0642\u0639",
+v_p:"\u0645\u0648\u0642\u0639 \u0644\u0628\u064a\u0639 \u0627\u0644\u0645\u0644\u0627\u0628\u0633 \u0628\u062a\u0635\u0645\u064a\u0645 \u062c\u0645\u064a\u0644 \u0648\u0634\u063a\u0627\u0644 \u0628\u0633\u0644\u0627\u0633\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u0627\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631.",v1:"\u0639\u0631\u0628\u0629 \u0634\u0631\u0627\u0621 (Cart) \u0634\u063a\u0627\u0644\u0629",v2:"\u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u0645\u062a\u0636\u0627\u0641\u0629 \u0641\u064a Sanity: \u0635\u0627\u062d\u0628 \u0627\u0644\u0628\u0631\u0627\u0646\u062f \u064a\u0639\u062f\u0644 \u0648\u064a\u0636\u064a\u0641 \u0648\u064a\u0645\u0633\u062d \u0645\u0646 \u063a\u064a\u0631 \u0645\u0628\u0631\u0645\u062c",v3:"\u0628\u062d\u062b \u0633\u0631\u064a\u0639 \u0648\u062f\u0642\u064a\u0642",v4:"\u062e\u0627\u0635\u064a\u0629 \u0643\u0648\u062f \u0627\u0644\u062e\u0635\u0645 (Redeem Code)",v5:"\u0627\u0644\u0637\u0644\u0628 \u0628\u064a\u062a\u0628\u0639\u062a \u0644\u0635\u0627\u062d\u0628 \u0627\u0644\u0628\u0631\u0627\u0646\u062f \u0639\u0644\u0649 \u062c\u064a\u0645\u064a\u0644 \u0623\u0648 \u0648\u0627\u062a\u0633\u0627\u0628 \u062d\u0633\u0628 \u0627\u062e\u062a\u064a\u0627\u0631 \u0627\u0644\u0639\u0645\u064a\u0644",v6:"\u062f\u0627\u0631\u0643 \u0648\u0644\u0627\u064a\u062a \u0645\u0648\u062f\u060c \u0648\u0645\u0645\u0643\u0646 \u0625\u0636\u0627\u0641\u0629 \u0644\u063a\u0627\u062a \u0623\u0643\u062a\u0631",
+m_p:"\u0645\u0648\u0642\u0639 \u0623\u0641\u0644\u0627\u0645 \u0628\u062a\u0635\u0645\u064a\u0645 \u0641\u0627\u062e\u0631 \u0648\u0645\u062a\u062c\u0627\u0648\u0628 \u0645\u0639 \u0643\u0644 \u0627\u0644\u0634\u0627\u0634\u0627\u062a.",m1:"\u062a\u0635\u0645\u064a\u0645 \u0641\u0627\u062e\u0631 \u0648\u0639\u0635\u0631\u064a",m2:"\u0645\u062a\u062c\u0627\u0648\u0628 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u0627\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631",m3:"\u0634\u0631\u064a\u0637 \u0628\u062d\u062b \u0634\u063a\u0627\u0644",m4:"\u0625\u0636\u0627\u0641\u0629 \u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0634\u0627\u0647\u062f\u0629",m5:"\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0641\u0636\u0644\u0629",
+f_p:"\u0645\u0648\u0642\u0639 \u0645\u0637\u0639\u0645 \u0627\u0644\u0639\u0645\u064a\u0644 \u064a\u062a\u0635\u0641\u062d \u0627\u0644\u0645\u0646\u064a\u0648 \u0648\u064a\u0637\u0644\u0628 \u0641\u064a\u0647 \u0628\u0643\u0627\u0645 \u0636\u063a\u0637\u0629.",f1:"\u0645\u0646\u064a\u0648 \u0645\u0639 \u0639\u0631\u0628\u0629 \u0637\u0644\u0628\u0627\u062a \u062c\u0648\u0647 \u0627\u0644\u0645\u0648\u0642\u0639",f2:"\u0645\u0645\u0643\u0646 \u0625\u0631\u0633\u0627\u0644 \u0644\u0648\u0643\u064a\u0634\u0646 \u0627\u0644\u0639\u0645\u064a\u0644 \u0645\u0639 \u0627\u0644\u0637\u0644\u0628",f3:"\u0644\u0648\u062d\u0629 \u062a\u062d\u0643\u0645 Sanity \u0644\u0625\u0636\u0627\u0641\u0629 \u0648\u062a\u0639\u062f\u064a\u0644 \u0648\u062d\u0630\u0641 \u0623\u064a \u062d\u0627\u062c\u0629",f4:"\u0639\u0631\u0636 \u0622\u062e\u0631 \u0627\u0644\u0637\u0644\u0628\u0627\u062a",f5:"\u064a\u062f\u0639\u0645 \u0644\u063a\u062a\u064a\u0646 \u0648\u062a\u0635\u0645\u064a\u0645 \u0644\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u0627\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631",
+sv_e:"\u0627\u0644\u062e\u062f\u0645\u0627\u062a",sv_h:"\u0645\u0645\u0643\u0646 \u0623\u0628\u0646\u064a\u0644\u0643 \u0625\u064a\u0647",sv_p:"\u0645\u0646 \u0635\u0641\u062d\u0629 \u0647\u0628\u0648\u0637 \u0628\u0633\u064a\u0637\u0629 \u0644\u0645\u062a\u062c\u0631 \u0643\u0627\u0645\u0644 \u0628\u0644\u0648\u062d\u0629 \u062a\u062d\u0643\u0645.",
+s1h:"\u0645\u062a\u0627\u062c\u0631 \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629",s1p:"\u0635\u0641\u062d\u0627\u062a \u0645\u0646\u062a\u062c\u0627\u062a\u060c \u0639\u0631\u0628\u0629 \u0634\u0631\u0627\u0621\u060c \u0628\u062d\u062b\u060c \u0623\u0643\u0648\u0627\u062f \u062e\u0635\u0645 \u0648\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062a \u062a\u064a\u062c\u064a\u0644\u0643 \u0645\u0628\u0627\u0634\u0631\u0629.",s2h:"\u0645\u0648\u0627\u0642\u0639 \u0645\u0637\u0627\u0639\u0645",s2p:"\u0645\u0646\u064a\u0648\u060c \u0637\u0644\u0628 \u0623\u0648\u0646\u0644\u0627\u064a\u0646\u060c \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0644\u0648\u0643\u064a\u0634\u0646\u060c \u0648\u0644\u0648\u062d\u0629 \u062a\u062d\u0643\u0645 \u0628\u0633\u064a\u0637\u0629 \u0644\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0623\u0643\u0644\u0627\u062a.",s3h:"\u0628\u0648\u0631\u062a\u0641\u0648\u0644\u064a\u0648 \u0648\u0635\u0641\u062d\u0627\u062a \u0647\u0628\u0648\u0637",s3p:"\u0635\u0641\u062d\u0627\u062a \u062c\u0630\u0627\u0628\u0629 \u0628\u0623\u0646\u064a\u0645\u064a\u0634\u0646 \u0648\u062c\u0631\u0627\u062f\u064a\u0646\u062a \u0648\u0644\u0645\u0633\u0627\u062a 3D \u062a\u062d\u0648\u0651\u0644 \u0627\u0644\u0632\u0627\u0626\u0631 \u0644\u0639\u0645\u064a\u0644.",
+ct_e:"\u062a\u0648\u0627\u0635\u0644",ct_h:"\u0639\u0646\u062f\u0643 \u0645\u0634\u0631\u0648\u0639 \u0641\u064a \u062f\u0645\u0627\u063a\u0643\u061f",ct_p:"\u0627\u062d\u0643\u064a\u0644\u064a \u0641\u0643\u0631\u062a\u0643 \u0648\u0647\u0631\u062f \u0639\u0644\u064a\u0643 \u0628\u0633\u0631\u0639\u0629.",ct_b:"\u0643\u0644\u0645\u0646\u064a \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628",rights:"\u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629.",
+roles:["\u0645\u0637\u0648\u0631 \u0648\u0627\u062c\u0647\u0627\u062a \u0623\u0645\u0627\u0645\u064a\u0629","\u0645\u0637\u0648\u0631 React \u0648Next.js","\u0645\u0647\u062a\u0645 \u0628\u0623\u0646\u064a\u0645\u064a\u0634\u0646 \u0627\u0644\u0648\u0627\u062c\u0647\u0627\u062a"]}
+};
+const root=document.documentElement;
+let lang=localStorage.getItem('mz-lang')||'en';
+let theme=localStorage.getItem('mz-theme')||'dark';
+function applyLang(){
+  const d=T[lang];
+  root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;if(d[k]!=null)e.textContent=d[k]});
+  document.getElementById('langLabel').innerHTML='<b class="'+(lang==='en'?'on':'')+'">EN</b> / <b class="'+(lang==='ar'?'on':'')+'">AR</b>';
+  document.title='Mazen Portfolio';
+  startTyping();
+}
+function applyTheme(){
+  root.dataset.theme=theme;
+  const i=document.getElementById('themeIcon');
+  i.className='fa-solid '+(theme==='dark'?'fa-sun':'fa-moon');
+}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';localStorage.setItem('mz-lang',lang);applyLang()};
+document.getElementById('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('mz-theme',theme);applyTheme()};
+
+let typeTimer;
+function startTyping(){
+  clearTimeout(typeTimer);
+  const el=document.getElementById('typed'),roles=T[lang].roles;let r=0,c=0,del=false;
+  (function tick(){
+    const w=roles[r];
+    el.textContent=w.slice(0,c);
+    if(!del&&c===w.length){del=true;typeTimer=setTimeout(tick,1500);return}
+    if(del&&c===0){del=false;r=(r+1)%roles.length}
+    c+=del?-1:1;
+    typeTimer=setTimeout(tick,del?35:70);
+  })();
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const t=e.target;
+  if(e.isIntersecting){t.classList.remove('out-up');t.classList.add('in')}
+  else{
+    t.classList.remove('in');
+    t.classList.toggle('out-up',e.boundingClientRect.top<0);
+  }
+}),{threshold:.1,rootMargin:'-4% 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove',ev=>{
+    const r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px)`;
+  });
+  el.addEventListener('mouseenter',()=>{el.style.transition='transform .12s ease-out,opacity .9s,filter .9s,box-shadow .3s,border-color .3s'});
+  el.addEventListener('mouseleave',()=>{el.style.transition='';el.style.transform=''});
+});
+
+const scene=document.getElementById('scene');
+addEventListener('mousemove',e=>{
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  scene.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;
+});
+
+(function(){
+  const cv=document.getElementById('bg'),cx=cv.getContext('2d');let w,h,P=[];
+  function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;const n=Math.min(70,Math.floor(w*h/22000));P=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+  size();addEventListener('resize',size);
+  function col(){return getComputedStyle(root).getPropertyValue('--b').trim()}
+  (function loop(){
+    cx.clearRect(0,0,w,h);const c=col();cx.fillStyle=c;cx.strokeStyle=c;
+    P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      cx.globalAlpha=.6;cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.3);cx.fill();
+      for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){cx.globalAlpha=(1-d/130)*.25;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});
+    requestAnimationFrame(loop);
+  })();
+})();
+document.getElementById('year').textContent=new Date().getFullYear();
+applyTheme();applyLang();
+</script>
+</body>
+</html>
